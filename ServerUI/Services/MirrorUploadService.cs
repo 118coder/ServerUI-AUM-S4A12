@@ -86,7 +86,7 @@ public class MirrorUploadService
         {
             var req = new HttpRequestMessage(HttpMethod.Get,
                 $"https://api.github.com/repos/{GitHubRepo}");
-            req.Headers.Add("Authorization", "token " + Decode2("WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0="));
+            req.Headers.Add("Authorization", "token " + Decode2("WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0="));
             var resp = await _http.SendAsync(req);
             return resp.IsSuccessStatusCode;
         }
@@ -97,7 +97,7 @@ public class MirrorUploadService
     {
         var path = ".mirror-lock";
         var url = $"https://api.github.com/repos/{GitHubRepo}/contents/{path}";
-        var token = Decode2("WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0=");
+        var token = Decode2("WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0=");
 
         for (int i = 0; i < MaxRetry; i++)
         {
@@ -183,7 +183,7 @@ public class MirrorUploadService
         try
         {
             var url = $"https://api.github.com/repos/{GitHubRepo}/contents/.mirror-lock";
-            var token = Decode2("WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0=");
+            var token = Decode2("WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0=");
             var body = new { message = "释放上传锁", sha };
             var req = new HttpRequestMessage(HttpMethod.Delete, url);
             req.Headers.Add("Authorization", "token " + token);
@@ -348,7 +348,7 @@ public class MirrorUploadService
     {
         try
         {
-            var token = Decode2("WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0=");
+            var token = Decode2("WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0=");
             var req = new HttpRequestMessage(HttpMethod.Get,
                 $"https://api.github.com/repos/{GitHubRepo}/contents/latest.json?ref=main&t="
                 + DateTimeOffset.UtcNow.ToUnixTimeSeconds());
@@ -442,7 +442,7 @@ public class MirrorUploadService
 
             try
             {
-                var token = Decode2("WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0=");
+                var token = Decode2("WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0=");
                 var req = new HttpRequestMessage(HttpMethod.Get,
                     $"https://api.github.com/repos/{GitHubRepo}/contents/mirrors/DfoGmTool-latest.zip?ref=main");
                 req.Headers.Add("Authorization", "token " + token);
@@ -518,7 +518,7 @@ public class MirrorUploadService
             // 先检查 GitHub 上的 SHA 是否已相同（快速跳过）
             try
             {
-                var token = Decode2("WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0=");
+                var token = Decode2("WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0=");
                 var req = new HttpRequestMessage(HttpMethod.Get,
                     $"https://api.github.com/repos/{GitHubRepo}/contents/mirrors/%E6%9B%B4%E6%96%B0%E6%97%A5%E5%BF%97.txt?ref=main");
                 req.Headers.Add("Authorization", "token " + token);

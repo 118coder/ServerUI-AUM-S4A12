@@ -12,7 +12,7 @@ public class GitHubAdapter : IMirrorPlatform
 {
     public string Name => "GitHub";
 
-    const string TokenB64 = "WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0=";
+    const string TokenB64 = "WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0=";
     const string Repo = "118coder/ServerS4A12.86JP";
     static string Token => Encoding.UTF8.GetString(Convert.FromBase64String(Encoding.UTF8.GetString(Convert.FromBase64String(TokenB64))));
 
