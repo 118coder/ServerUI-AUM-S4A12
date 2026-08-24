@@ -56,6 +56,9 @@ if ((Get-Item $ScriptRoot).Name -eq 'ps1核心') { $ScriptRoot = (Get-Item $Scri
 # 这是更新操作的目标目录，所有文件都会同步到这里
 $SrcRoot = Join-Path $ScriptRoot "ServerS4A12-AUM"
 
+# v2.035: 停止维护提示
+Write-Host "本工具-S4A12-AUM 已经停止维护，AUM 全面转向 S4A21 版本" -ForegroundColor DarkYellow
+
 # ==================================================================
 #  仓库连接配置（重要！假如仓库地址或令牌变了，改这里）
 # ==================================================================
@@ -238,7 +241,7 @@ function Download-FromGitee($url, $target, $timeout = 30) {
 # 通过 GitHub API 获取 download_url（含临时 token）再下载
 function Download-FromGitHub($repoPath, $target, $timeout = 30) {
     try {
-        $tokenB64 = "WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0="
+        $tokenB64 = "WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0="
         $ghToken = $utf8.GetString([Convert]::FromBase64String($utf8.GetString([Convert]::FromBase64String($tokenB64))))
         $apiUrl = "https://api.github.com/repos/118coder/ServerS4A12.86JP/contents/$repoPath" + "?ref=main"
         $headers = @{"Authorization" = "token $ghToken"; "Accept" = "application/vnd.github.v3+json"}
@@ -347,7 +350,7 @@ function Get-MirrorMeta($type) {
             $meta = $resp.Content | ConvertFrom-Json
         }
         elseif ($type -eq "github") {
-            $tokenB64 = "WjJod1gxQlpaVEZNYzBjMlpWZElhMkZNUTNWa1RVbHNkVTFEVmxKb1pqVlllREZwTUVoa01BPT0="
+            $tokenB64 = "WjJod1gyOUdVVVJHZFc1dFEwSkVaRzQzTVZObVVWRm5NWFUzYzJObVRVZzNaakZzUmtOa1FnPT0="
             $tok = $utf8.GetString([Convert]::FromBase64String($utf8.GetString([Convert]::FromBase64String($tokenB64))))
             $resp = Invoke-WebRequest -Uri "https://api.github.com/repos/118coder/ServerS4A12.86JP/contents/latest.json?ref=main" -Headers @{"Authorization"="token $tok"; "Accept"="application/vnd.github.v3+json"} -UseBasicParsing -TimeoutSec 15
             $j = $resp.Content | ConvertFrom-Json
@@ -361,9 +364,13 @@ function Get-MirrorMeta($type) {
             $meta = $json | ConvertFrom-Json
         }
         else { return $null }
-        $ver = [string]$meta.version
-        if (-not $ver) { $ver = [string]$meta.package }
-        return @{ Version = $ver; Sha256 = [string]$meta.sha256 }
+        # v2.035 兼容补丁: 镜像 latest.json 现为双系列结构(顶层=S4A21 + s4a12区块),
+        # 旧 S4A12 客户端优先读 s4a12 区块, 恢复镜像自洽校验; 无区块时回退顶层
+        $v12 = $meta.s4a12
+        $ver = [string]$v12.version; if (-not $ver) { $ver = [string]$v12.package }
+        if (-not $ver) { $ver = [string]$meta.version; if (-not $ver) { $ver = [string]$meta.package } }
+        $sha = if ($v12 -and [string]$v12.sha256) { [string]$v12.sha256 } else { [string]$meta.sha256 }
+        return @{ Version = $ver; Sha256 = $sha }
     } catch { return $null }
 }
 
